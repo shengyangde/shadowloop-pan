@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ShadowLoop 云盘资源共享目录，按学习、影视、剪辑、软件、设计和 AI 分类整理。">
+  <meta name="theme-color" content="#f5f7f9">
+  <title>ShadowLoop 云盘资源库</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ShadowLoop 云盘资源库首页">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-copy">
+          <strong>ShadowLoop</strong>
+          <small>Cloud Resource Index</small>
+        </span>
+      </a>
+
+      <label class="search-box" for="searchInput">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="searchInput" type="search" placeholder="搜索资源、标签或平台" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+
+      <div class="topbar-actions">
+        <button id="favoritesButton" class="icon-button" type="button" aria-label="只看收藏" aria-pressed="false">
+          <i data-lucide="bookmark" aria-hidden="true"></i>
+          <span>收藏</span>
+        </button>
+        <button id="themeButton" class="icon-button" type="button" aria-label="切换深色模式">
+          <i data-lucide="moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="资源分类与标签">
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <span>资源分类</span>
+            <span id="totalCount" class="count-badge">0</span>
+          </div>
+          <nav id="categoryNav" class="category-nav"></nav>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <span>热门标签</span>
+            <button id="clearTagsButton" class="text-button" type="button">清除</button>
+          </div>
+          <div id="tagCloud" class="tag-cloud"></div>
+        </section>
+
+        <section class="sidebar-note">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <div>
+            <strong>链接由你维护</strong>
+            <p>资源文件仍保存在原云盘，本页面只负责分类和跳转。</p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <section class="page-intro">
+          <div>
+            <p class="eyebrow">CURATED RESOURCE LIBRARY</p>
+            <h1>云盘资源库</h1>
+            <p class="intro-copy">把分散的分享链接整理成可搜索、可筛选、方便分享的资源目录。</p>
+          </div>
+          <div class="intro-meta">
+            <span><i data-lucide="database" aria-hidden="true"></i><strong id="availableCount">0</strong> 条资源</span>
+            <span><i data-lucide="clock-3" aria-hidden="true"></i>更新于 <strong id="lastUpdated">--</strong></span>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="资源筛选工具">
+          <div id="mobileCategories" class="mobile-categories"></div>
+          <div class="toolbar-row">
+            <div id="activeFilters" class="active-filters"></div>
+            <div class="toolbar-actions">
+              <label class="sort-control">
+                <span>排序</span>
+                <select id="sortSelect">
+                  <option value="recommended">推荐优先</option>
+                  <option value="updated">最近更新</option>
+                  <option value="title">名称排序</option>
+                </select>
+              </label>
+              <div class="view-switch" aria-label="视图切换">
+                <button id="gridViewButton" class="view-button is-active" type="button" aria-label="网格视图" aria-pressed="true">
+                  <i data-lucide="layout-grid" aria-hidden="true"></i>
+                </button>
+                <button id="listViewButton" class="view-button" type="button" aria-label="列表视图" aria-pressed="false">
+                  <i data-lucide="list" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="resourceGrid" class="resource-grid" aria-live="polite"></section>
+
+        <section id="emptyState" class="empty-state" hidden>
+          <span class="empty-icon"><i data-lucide="folder-search-2" aria-hidden="true"></i></span>
+          <h2>没有找到匹配资源</h2>
+          <p>换一个关键词，或者清除分类和标签筛选后重试。</p>
+          <button id="resetFiltersButton" class="primary-button" type="button">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            重置筛选
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>ShadowLoop Resource Index</span>
+      <span>静态页面 · 链接数据可独立维护</span>
+    </footer>
+  </div>
+
+  <dialog id="resourceDialog" class="resource-dialog">
+    <button id="closeDialogButton" class="dialog-close" type="button" aria-label="关闭详情">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="lucide.min.js"></script>
+  <script src="resources.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
