@@ -10,6 +10,20 @@ window.PAN_DATA = {
   ],
   resources: [
     {
+      id: "h3director-mv-workflow",
+      title: "H3Director_MV 通用工作流",
+      category: "ai",
+      tags: ["AI 视频", "MV", "工作流", "夸克网盘"],
+      platform: "夸克网盘",
+      size: "未标注",
+      format: "工作流文件",
+      level: "进阶",
+      updated: "2026-12-10",
+      description: "用于 MV 与视频项目的 H3Director 通用工作流资源，打开夸克网盘链接获取完整文件。",
+      url: "https://pan.quark.cn/s/58efdab2d789",
+      featured: true
+    },
+    {
       id: "python-zero-to-project",
       title: "Python 零基础到项目实战",
       category: "learning",
