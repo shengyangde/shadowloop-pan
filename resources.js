@@ -77,6 +77,25 @@ window.PAN_DATA = {
       "description": "《Life is Like a Boat》小鲸鱼 MV 的壁纸、制作流程和分镜资料，适合学习 AI MV 的完整制作思路。",
       "url": "https://pan.quark.cn/s/58d4b57c3593",
       "featured": true
+    },
+    {
+      "id": "office-one-click-deploy",
+      "title": "Office 一键部署（含安装教程）",
+      "category": "software",
+      "tags": [
+        "Office",
+        "软件安装",
+        "一键部署",
+        "夸克网盘"
+      ],
+      "platform": "夸克网盘",
+      "size": "未标注",
+      "format": "部署包 + 安装教程",
+      "level": "入门",
+      "updated": "2026-12-11",
+      "description": "Office 一键部署工具与安装教程，适合需要快速完成办公软件安装的用户。此资源作为补充浏览，不作为首页主推荐。",
+      "url": "https://pan.quark.cn/s/6dc146114eac",
+      "featured": false
     }
   ]
 };
