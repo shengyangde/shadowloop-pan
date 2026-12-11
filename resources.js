@@ -118,7 +118,7 @@ window.PAN_DATA = {
     },
     {
       "id": "ai-xianyu-monitor-quark",
-      "title": "AI 自动咸鱼监控",
+      "title": "AI 自动闲鱼监控",
       "category": "ai",
       "tags": [
         "AI 自动化",
@@ -130,7 +130,7 @@ window.PAN_DATA = {
       "size": "未标注",
       "format": "自动化工具 / 配置",
       "level": "进阶",
-      "description": "用于闲鱼商品自动监控与通知的 AI 自动化工具资源，具体运行方式与配置请查看云盘内说明。",
+      "description": "基于 Playwright 与多模态 AI 的闲鱼商品监控工具，可自动筛选关键词、价格和区域，命中目标后发送通知，并附带 Windows 部署资料与中文教程。",
       "url": "https://pan.quark.cn/s/71304d3bb480",
       "featured": true,
       "pinnedOrder": 100

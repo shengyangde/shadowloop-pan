@@ -19,6 +19,8 @@ if (Test-Path $RepoPath) {
 $files = @(
   "index.html",
   "resources.js",
+  "app.js",
+  "styles.css",
   "site-config.json",
   "build.mjs",
   "build-site.ps1",
