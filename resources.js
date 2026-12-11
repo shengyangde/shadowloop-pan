@@ -53,7 +53,6 @@ window.PAN_DATA = {
       "size": "未标注",
       "format": "工作流文件",
       "level": "进阶",
-      "updated": "2026-12-11",
       "description": "用于 MV 与视频项目的 H3Director 通用工作流，包含模板、工具与说明文件。",
       "url": "https://pan.quark.cn/s/a0412470500e",
       "featured": true
@@ -73,7 +72,6 @@ window.PAN_DATA = {
       "size": "未标注",
       "format": "壁纸 + 制作流程 + 分镜",
       "level": "入门",
-      "updated": "2026-12-11",
       "description": "《Life is Like a Boat》小鲸鱼 MV 的壁纸、制作流程和分镜资料，适合学习 AI MV 的完整制作思路。",
       "url": "https://pan.quark.cn/s/58d4b57c3593",
       "featured": true
@@ -92,9 +90,26 @@ window.PAN_DATA = {
       "size": "未标注",
       "format": "部署包 + 安装教程",
       "level": "入门",
-      "updated": "2026-12-11",
       "description": "Office 一键部署工具与安装教程，适合需要快速完成办公软件安装的用户。此资源作为补充浏览，不作为首页主推荐。",
       "url": "https://pan.quark.cn/s/6dc146114eac",
+      "featured": false
+    },
+    {
+      "id": "little-whale-personality-prompt",
+      "title": "小鲸鱼性格提示词",
+      "category": "ai",
+      "tags": [
+        "角色提示词",
+        "人格设定",
+        "AI 角色",
+        "夸克网盘"
+      ],
+      "platform": "夸克网盘",
+      "size": "未标注",
+      "format": "提示词 / 角色设定",
+      "level": "入门",
+      "description": "小鲸鱼角色的人格与说话风格提示词，可作为 AI 角色扮演、聊天机器人或内容创作的人设参考。此资源作为补充浏览，不作为首页主推荐。",
+      "url": "https://pan.quark.cn/s/83d2e18f03fb",
       "featured": false
     }
   ]

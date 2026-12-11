@@ -18,7 +18,15 @@
 
 ## 修改资源
 
-所有资源都在 `resources.js` 中。示例：
+本地源数据在 `site-config.json` 中。修改后运行一次构建：
+
+```powershell
+.\build-site.ps1
+```
+
+构建会生成静态文件 `resources.js`，并自动更新 `index.html` 的缓存版本。访客只会读取构建后的静态文件，不会读取你电脑上的 `site-config.json`。
+
+资源配置示例：
 
 ```js
 {
@@ -30,7 +38,6 @@
   size: "3.8 GB",
   format: "视频 + 课件",
   level: "入门",
-  updated: "2026-12-08",
   description: "资源说明",
   url: "https://pan.example.com/s/xxxx",
   featured: true
@@ -40,9 +47,10 @@
 字段说明：
 
 - `category` 必须对应 `categories` 中的 `id`
-- `url` 为空时显示“链接待补充”
+- `url` 必须是有效的 http/https 链接
 - `featured: true` 会在推荐排序中靠前
-- `updated` 使用 `YYYY-MM-DD` 格式
+- `updated` 由构建脚本自动生成
+- 相同 URL 只允许录入一次，构建时会拒绝重复链接
 
 ## 本地预览
 
