@@ -1,5 +1,5 @@
 window.PAN_DATA = {
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-12",
   "categories": [
     {
       "id": "learning",
@@ -55,7 +55,8 @@ window.PAN_DATA = {
       "level": "进阶",
       "description": "用于 MV 与视频项目的 H3Director 通用工作流，包含模板、工具与说明文件。",
       "url": "https://pan.quark.cn/s/a0412470500e",
-      "featured": true
+      "featured": true,
+      "pinnedOrder": 60
     },
     {
       "id": "life-is-like-a-boat-mv-assets-quark",
@@ -74,7 +75,8 @@ window.PAN_DATA = {
       "level": "入门",
       "description": "《Life is Like a Boat》小鲸鱼 MV 的壁纸、制作流程和分镜资料，适合学习 AI MV 的完整制作思路。",
       "url": "https://pan.quark.cn/s/58d4b57c3593",
-      "featured": true
+      "featured": true,
+      "pinnedOrder": 70
     },
     {
       "id": "office-one-click-deploy",
@@ -92,7 +94,8 @@ window.PAN_DATA = {
       "level": "入门",
       "description": "Office 一键部署工具与安装教程，适合需要快速完成办公软件安装的用户。",
       "url": "https://pan.quark.cn/s/6dc146114eac",
-      "featured": false
+      "featured": true,
+      "pinnedOrder": 80
     },
     {
       "id": "little-whale-personality-prompt",
@@ -110,7 +113,27 @@ window.PAN_DATA = {
       "level": "入门",
       "description": "小鲸鱼角色的人格与说话风格提示词，可作为 AI 角色扮演、聊天机器人或内容创作的人设参考。",
       "url": "https://pan.quark.cn/s/83d2e18f03fb",
-      "featured": false
+      "featured": true,
+      "pinnedOrder": 90
+    },
+    {
+      "id": "ai-xianyu-monitor-quark",
+      "title": "AI 自动咸鱼监控",
+      "category": "ai",
+      "tags": [
+        "AI 自动化",
+        "闲鱼",
+        "自动监控",
+        "夸克网盘"
+      ],
+      "platform": "夸克网盘",
+      "size": "未标注",
+      "format": "自动化工具 / 配置",
+      "level": "进阶",
+      "description": "用于闲鱼商品自动监控与通知的 AI 自动化工具资源，具体运行方式与配置请查看云盘内说明。",
+      "url": "https://pan.quark.cn/s/71304d3bb480",
+      "featured": true,
+      "pinnedOrder": 100
     }
   ]
 };

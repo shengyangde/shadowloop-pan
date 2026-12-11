@@ -668,6 +668,20 @@ i[data-lucide] {
   white-space: nowrap;
 }
 
+.mini-tag.is-recommended {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.mini-tag.is-recommended svg {
+  width: 11px;
+  height: 11px;
+}
+
 .card-meta {
   display: flex;
   flex-wrap: wrap;

@@ -173,7 +173,8 @@
     return list.sort((a, b) => {
       if (state.sort === "title") return a.title.localeCompare(b.title, "zh-CN");
       if (state.sort === "updated") return String(b.updated).localeCompare(String(a.updated));
-      return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+      return Number(b.pinnedOrder || 0) - Number(a.pinnedOrder || 0) ||
+        Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
         String(b.updated).localeCompare(String(a.updated));
     });
   }
@@ -200,7 +201,7 @@
         </div>
         <h2>${escapeHtml(resource.title)}</h2>
         <p class="resource-description">${escapeHtml(resource.description)}</p>
-        <div class="card-tags">${tags}</div>
+        <div class="card-tags">${resource.featured ? `<span class="mini-tag is-recommended">${icon("pin", 12)}首页推荐</span>` : ""}${tags}</div>
         <div class="card-meta">
           <span>${icon("hard-drive", 13)}${escapeHtml(resource.platform)}</span>
           <span>${icon("file-box", 13)}${escapeHtml(resource.size)}</span>
