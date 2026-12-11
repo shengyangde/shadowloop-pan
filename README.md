@@ -26,6 +26,18 @@
 
 构建会生成静态文件 `resources.js`，并自动更新 `index.html` 的缓存版本。访客只会读取构建后的静态文件，不会读取你电脑上的 `site-config.json`。
 
+确认修改后，可一键构建并发布到 GitHub Pages：
+
+```powershell
+.\publish-site.ps1
+```
+
+仅构建、不推送：
+
+```powershell
+.\publish-site.ps1 -NoPush
+```
+
 资源配置示例：
 
 ```js
@@ -66,6 +78,8 @@ python -m http.server 8090 --bind 127.0.0.1
 仓库：https://github.com/shengyangde/shadowloop-pan
 
 发布分支：`main`，目录 `/ (root)`。
+
+一键发布会使用 `D:\chatgpt\shadowloop-pan-publish` 作为部署仓库；首次运行会自动克隆，之后自动拉取、提交并推送。
 
 自定义域名文件：
 
