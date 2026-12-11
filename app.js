@@ -165,7 +165,7 @@
       resource.format,
       ...(resource.tags || [])
     ].join(" "));
-    return state.query.split(/\s+/).every((part) => haystack.includes(part));
+    return normalize(state.query).split(/\s+/).every((part) => haystack.includes(part));
   }
 
   function getVisibleResources() {
