@@ -9,6 +9,7 @@
   const favoriteKey = "shadowloop-pan-favorites-v1";
   const themeKey = "shadowloop-pan-theme-v1";
   const viewKey = "shadowloop-pan-view-v1";
+  const analyticsBase = "https://shadowloop.us.ci";
 
   const elements = {
     categoryNav: document.querySelector("#categoryNav"),
@@ -64,18 +65,52 @@
     }
   }
 
-  async function trackPanVisit() {
+  function renderPanStats(payload) {
+    elements.todayVisits.textContent = String(payload.today?.pageviews ?? "--");
+    elements.todayUniqueIps.textContent = String(payload.today?.unique_ips ?? "--");
+  }
+
+  function loadPanStats() {
+    const callbackName = `__panStats_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+    const script = document.createElement("script");
+    let timeout = 0;
+
+    function cleanup() {
+      window.clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = (payload) => {
+      renderPanStats(payload || {});
+      cleanup();
+    };
+    script.onerror = () => {
+      elements.todayVisits.textContent = "--";
+      elements.todayUniqueIps.textContent = "--";
+      cleanup();
+    };
+    timeout = window.setTimeout(script.onerror, 12000);
+
+    const url = new URL(`${analyticsBase}/pan/stats.js`);
+    url.searchParams.set("callback", callbackName);
+    url.searchParams.set("_", String(Date.now()));
+    script.src = url.href;
+    document.head.appendChild(script);
+  }
+
+  function trackPanVisit() {
     try {
-      const response = await fetch("https://shadowloop.us.ci/pan/visit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path: location.pathname }),
-        keepalive: true
-      });
-      if (!response.ok) throw new Error("Analytics unavailable");
-      const payload = await response.json();
-      elements.todayVisits.textContent = String(payload.today?.pageviews ?? "--");
-      elements.todayUniqueIps.textContent = String(payload.today?.unique_ips ?? "--");
+      const pixel = new Image(1, 1);
+      pixel.onload = loadPanStats;
+      pixel.onerror = () => {
+        elements.todayVisits.textContent = "--";
+        elements.todayUniqueIps.textContent = "--";
+      };
+      const url = new URL(`${analyticsBase}/pan/visit.gif`);
+      url.searchParams.set("path", location.pathname);
+      url.searchParams.set("_", String(Date.now()));
+      pixel.src = url.href;
     } catch (_error) {
       elements.todayVisits.textContent = "--";
       elements.todayUniqueIps.textContent = "--";
