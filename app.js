@@ -28,6 +28,8 @@
     totalCount: document.querySelector("#totalCount"),
     availableCount: document.querySelector("#availableCount"),
     lastUpdated: document.querySelector("#lastUpdated"),
+    todayVisits: document.querySelector("#todayVisits"),
+    todayUniqueIps: document.querySelector("#todayUniqueIps"),
     resourceDialog: document.querySelector("#resourceDialog"),
     closeDialogButton: document.querySelector("#closeDialogButton"),
     dialogContent: document.querySelector("#dialogContent")
@@ -59,6 +61,24 @@
       localStorage.setItem(key, JSON.stringify(value));
     } catch (_error) {
       // Storage can be unavailable in private browsing; the current session still works.
+    }
+  }
+
+  async function trackPanVisit() {
+    try {
+      const response = await fetch("https://shadowloop.us.ci/pan/visit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: location.pathname }),
+        keepalive: true
+      });
+      if (!response.ok) throw new Error("Analytics unavailable");
+      const payload = await response.json();
+      elements.todayVisits.textContent = String(payload.today?.pageviews ?? "--");
+      elements.todayUniqueIps.textContent = String(payload.today?.unique_ips ?? "--");
+    } catch (_error) {
+      elements.todayVisits.textContent = "--";
+      elements.todayUniqueIps.textContent = "--";
     }
   }
 
@@ -485,6 +505,7 @@
     buildTagCloud();
     bindEvents();
     render();
+    trackPanVisit();
   }
 
   init();
