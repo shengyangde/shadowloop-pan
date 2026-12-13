@@ -240,7 +240,7 @@
     const url = safeUrl(resource.url);
     const tags = (resource.tags || []).slice(0, 4).map((tag) => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join("");
     const action = url
-      ? `<a class="primary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("external-link", 15)}打开云盘</a>`
+      ? `<a class="primary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("external-link", 15)}保存到云盘</a>`
       : `<span class="pending-label">${icon("link-2-off", 15)}链接待补充</span>`;
 
     return `
@@ -372,7 +372,7 @@
           <div class="detail-item"><small>标签</small><strong>${escapeHtml((resource.tags || []).join(" / ") || "未设置")}</strong></div>
         </div>
         <div class="dialog-actions">
-          ${url ? `<a class="primary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("external-link", 16)}打开云盘</a>` : `<button class="primary-button" type="button" disabled>${icon("link-2-off", 16)}链接待补充</button>`}
+          ${url ? `<a class="primary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("external-link", 16)}保存到云盘</a>` : `<button class="primary-button" type="button" disabled>${icon("link-2-off", 16)}链接待补充</button>`}
           <button class="secondary-button" type="button" data-dialog-action="copy" data-id="${escapeHtml(resource.id)}" ${url ? "" : "disabled"}>${icon("copy", 16)}复制链接</button>
           <button class="secondary-button" type="button" data-dialog-action="favorite" data-id="${escapeHtml(resource.id)}">${icon("bookmark", 16)}${isFavorite ? "取消收藏" : "加入收藏"}</button>
         </div>

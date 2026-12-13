@@ -1,5 +1,5 @@
 window.PAN_DATA = {
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "categories": [
     {
       "id": "learning",
