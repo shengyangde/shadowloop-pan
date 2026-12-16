@@ -58,6 +58,17 @@ function validate(config) {
     if (!["http:", "https:"].includes(parsed.protocol)) {
       throw new Error(`site-config.json: ${resource.id} 只允许 http/https 链接`);
     }
+    if (resource.videoUrl) {
+      let videoUrl;
+      try {
+        videoUrl = new URL(resource.videoUrl);
+      } catch {
+        throw new Error(`site-config.json: ${resource.id} 的 videoUrl 不合法`);
+      }
+      if (!["http:", "https:"].includes(videoUrl.protocol)) {
+        throw new Error(`site-config.json: ${resource.id} 的 videoUrl 只允许 http/https 链接`);
+      }
+    }
     resourceIds.add(resource.id);
     urls.add(resource.url);
   }

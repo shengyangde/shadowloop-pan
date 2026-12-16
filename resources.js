@@ -1,5 +1,5 @@
 window.PAN_DATA = {
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-16",
   "categories": [
     {
       "id": "learning",
@@ -55,6 +55,8 @@ window.PAN_DATA = {
       "level": "进阶",
       "description": "用于 MV 与视频项目的 H3Director 通用工作流，包含模板、工具与说明文件。",
       "url": "https://pan.quark.cn/s/a0412470500e",
+      "videoTitle": "电脑挂机一晚，真能做出一支MV？小鲸鱼本地部署minimax制作mv全流程",
+      "videoUrl": "https://www.bilibili.com/video/BV1PpyfzBE4r/",
       "featured": true,
       "pinnedOrder": 60
     },
@@ -75,6 +77,8 @@ window.PAN_DATA = {
       "level": "入门",
       "description": "《Life is Like a Boat》小鲸鱼 MV 的壁纸、制作流程和分镜资料，适合学习 AI MV 的完整制作思路。",
       "url": "https://pan.quark.cn/s/58d4b57c3593",
+      "videoTitle": "小鲸鱼第一次做MV！《Life is Like a Boat》",
+      "videoUrl": "https://www.bilibili.com/video/BV1cnsb6UEKn/",
       "featured": true,
       "pinnedOrder": 70
     },
@@ -113,6 +117,8 @@ window.PAN_DATA = {
       "level": "入门",
       "description": "小鲸鱼角色的人格与说话风格提示词，可作为 AI 角色扮演、聊天机器人或内容创作的人设参考。",
       "url": "https://pan.quark.cn/s/83d2e18f03fb",
+      "videoTitle": "《小鲸鱼完整人格提示词公开，她自己一字不删念完》",
+      "videoUrl": "https://www.bilibili.com/video/BV1rUsR6sE5P/",
       "featured": true,
       "pinnedOrder": 90
     },
@@ -132,8 +138,29 @@ window.PAN_DATA = {
       "level": "进阶",
       "description": "基于 Playwright 与多模态 AI 的闲鱼商品监控工具，可自动筛选关键词、价格和区域，命中目标后发送通知，并附带 Windows 部署资料与中文教程。",
       "url": "https://pan.quark.cn/s/71304d3bb480",
+      "videoTitle": "有人靠盯闲鱼捡漏，一单转手赚了800块？",
+      "videoUrl": "https://www.bilibili.com/video/BV1rFCfz8EZT/",
       "featured": true,
       "pinnedOrder": 100
+    },
+    {
+      "id": "mosquito-attack-prompt",
+      "title": "蚊子突袭战提示词",
+      "category": "ai",
+      "tags": [
+        "提示词",
+        "AI 视频",
+        "分镜创作",
+        "夸克网盘"
+      ],
+      "platform": "夸克网盘",
+      "size": "未标注",
+      "format": "提示词 / 创作素材",
+      "level": "入门",
+      "description": "蚊子突袭战主题提示词资源，可用于 AI 视频、分镜或画面创作参考，具体内容请查看云盘内文件。",
+      "url": "https://pan.quark.cn/s/32a944e16237",
+      "featured": true,
+      "pinnedOrder": 110
     }
   ]
 };

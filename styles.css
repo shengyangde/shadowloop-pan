@@ -555,7 +555,7 @@ i[data-lucide] {
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 242px;
+  min-height: 218px;
   flex-direction: column;
   padding: 18px;
   overflow: hidden;
@@ -589,6 +589,14 @@ i[data-lucide] {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
+}
+
+.card-head-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .resource-type {
@@ -765,7 +773,7 @@ i[data-lucide] {
   grid-template-areas:
     "head description actions"
     "title description actions"
-    "tags meta actions";
+    "meta meta actions";
   column-gap: 26px;
   align-items: start;
   padding: 20px 22px;
@@ -774,7 +782,6 @@ i[data-lucide] {
 .resource-grid.is-list .card-head { grid-area: head; }
 .resource-grid.is-list h2 { grid-area: title; margin-top: 8px; }
 .resource-grid.is-list .resource-description { grid-area: description; min-height: 0; -webkit-line-clamp: 3; }
-.resource-grid.is-list .card-tags { grid-area: tags; margin-bottom: 8px; }
 .resource-grid.is-list .card-meta { grid-area: meta; }
 .resource-grid.is-list .card-actions { grid-area: actions; width: 210px; margin-top: 0; }
 
@@ -889,31 +896,37 @@ i[data-lucide] {
   padding: 24px 32px 30px;
 }
 
-.detail-grid {
+.dialog-link-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
   margin-bottom: 22px;
 }
 
-.detail-item {
-  padding: 11px 12px;
+.dialog-link-card {
+  display: grid;
+  gap: 6px;
+  padding: 14px 15px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--surface-2);
 }
 
-.detail-item small {
-  display: block;
-  margin-bottom: 3px;
+.dialog-link-card small {
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.detail-item strong {
+.dialog-link-card strong {
   font-size: 13px;
+}
+
+.dialog-link-card a {
+  overflow-wrap: anywhere;
+  color: var(--accent-strong);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .dialog-actions {
@@ -1009,7 +1022,7 @@ i[data-lucide] {
   .resource-card { min-height: 0; }
   .footer { flex-direction: column; gap: 5px; }
   .dialog-hero, .dialog-body { padding-right: 22px; padding-left: 22px; }
-  .detail-grid { grid-template-columns: 1fr; }
+  .card-head-actions { gap: 4px; }
   .toast { right: 16px; bottom: 16px; left: 16px; max-width: none; }
 }
 
