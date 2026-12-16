@@ -237,37 +237,21 @@
 
   function resourceCard(resource) {
     const category = categoryFor(resource);
-    const isFavorite = favorites.has(resource.id);
     const url = safeUrl(resource.url);
-    const recommendation = resource.featured
-      ? `<span class="mini-tag is-recommended">${icon("pin", 12)}首页推荐</span>`
-      : "";
-    const action = url
+    const videoUrl = safeUrl(resource.videoUrl);
+    const cloudAction = url
       ? `<a class="primary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("external-link", 15)}保存到云盘</a>`
       : `<span class="pending-label">${icon("link-2-off", 15)}链接待补充</span>`;
+    const videoAction = videoUrl
+      ? `<a class="secondary-button" href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer">${icon("video", 15)}原视频</a>`
+      : "";
 
     return `
       <article class="resource-card ${url ? "" : "is-pending"}" data-resource-id="${escapeHtml(resource.id)}" style="--card-accent:${escapeHtml(category.color)}">
-        <div class="card-head">
-          <span class="resource-type">${icon(category.icon, 15)}<span>${escapeHtml(category.name)}</span></span>
-          <div class="card-head-actions">
-            ${recommendation}
-            <button class="favorite-button ${isFavorite ? "is-active" : ""}" type="button"
-              data-action="favorite" data-id="${escapeHtml(resource.id)}"
-              aria-label="${isFavorite ? "取消收藏" : "收藏"} ${escapeHtml(resource.title)}"
-              aria-pressed="${isFavorite}">
-              ${icon("bookmark", 16)}
-            </button>
-          </div>
-        </div>
         <h2>${escapeHtml(resource.title)}</h2>
-        <p class="resource-description">${escapeHtml(resource.description)}</p>
-        <div class="card-meta">
-          <span>${icon("hard-drive", 13)}${escapeHtml(resource.platform)}</span>
-          <span>${icon("calendar-days", 13)}${escapeHtml(formatDate(resource.updated))}</span>
-        </div>
         <div class="card-actions">
-          ${action}
+          ${videoAction}
+          ${cloudAction}
           <button class="secondary-button" type="button" data-action="details" data-id="${escapeHtml(resource.id)}">
             ${icon("info", 15)}详情
           </button>
@@ -360,34 +344,16 @@
     const category = categoryFor(resource);
     const url = safeUrl(resource.url);
     const videoUrl = safeUrl(resource.videoUrl);
-    const videoTitle = resource.videoTitle || "在 B 站查看对应视频";
-    const isFavorite = favorites.has(resource.id);
-    const videoCard = videoUrl ? `
-          <div class="dialog-link-card">
-            <small>B站对应视频</small>
-            <strong>${escapeHtml(videoTitle)}</strong>
-            <a href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(videoUrl)}</a>
-          </div>` : "";
     elements.dialogContent.innerHTML = `
       <div class="dialog-hero" style="--card-accent:${escapeHtml(category.color)}">
-        <span class="dialog-category">${icon(category.icon, 15)}${escapeHtml(category.name)}</span>
         <h2>${escapeHtml(resource.title)}</h2>
         <p>${escapeHtml(resource.description)}</p>
       </div>
       <div class="dialog-body">
-        <div class="dialog-link-list">
-          <div class="dialog-link-card">
-            <small>云盘分享</small>
-            <strong>${escapeHtml(resource.platform)}</strong>
-            ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a>` : `<span>链接待补充</span>`}
-          </div>
-          ${videoCard}
-        </div>
         <div class="dialog-actions">
-          ${url ? `<a class="primary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("external-link", 16)}打开云盘</a>` : `<button class="primary-button" type="button" disabled>${icon("link-2-off", 16)}链接待补充</button>`}
-          ${videoUrl ? `<a class="secondary-button" href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer">${icon("video", 16)}查看 B 站视频</a>` : ""}
+          ${videoUrl ? `<a class="primary-button" href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer">${icon("video", 16)}原视频</a>` : ""}
+          ${url ? `<a class="primary-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("external-link", 16)}保存到云盘</a>` : `<button class="primary-button" type="button" disabled>${icon("link-2-off", 16)}链接待补充</button>`}
           <button class="secondary-button" type="button" data-dialog-action="copy" data-id="${escapeHtml(resource.id)}" ${url ? "" : "disabled"}>${icon("copy", 16)}复制链接</button>
-          <button class="secondary-button" type="button" data-dialog-action="favorite" data-id="${escapeHtml(resource.id)}">${icon("bookmark", 16)}${isFavorite ? "取消收藏" : "加入收藏"}</button>
         </div>
       </div>
     `;

@@ -57,7 +57,8 @@
       "videoTitle": "电脑挂机一晚，真能做出一支MV？小鲸鱼本地部署minimax制作mv全流程",
       "videoUrl": "https://www.bilibili.com/video/BV1PpyfzBE4r/",
       "featured": true,
-      "pinnedOrder": 60
+      "pinnedOrder": 60,
+      "hidden": true
     },
     {
       "id": "life-is-like-a-boat-mv-assets-quark",
@@ -79,7 +80,8 @@
       "videoTitle": "小鲸鱼第一次做MV！《Life is Like a Boat》",
       "videoUrl": "https://www.bilibili.com/video/BV1cnsb6UEKn/",
       "featured": true,
-      "pinnedOrder": 70
+      "pinnedOrder": 70,
+      "hidden": true
     },
     {
       "id": "office-one-click-deploy",
@@ -98,7 +100,8 @@
       "description": "Office 一键部署工具与安装教程，适合需要快速完成办公软件安装的用户。",
       "url": "https://pan.quark.cn/s/6dc146114eac",
       "featured": true,
-      "pinnedOrder": 80
+      "pinnedOrder": 80,
+      "hidden": true
     },
     {
       "id": "little-whale-personality-prompt",
@@ -119,7 +122,8 @@
       "videoTitle": "《小鲸鱼完整人格提示词公开，她自己一字不删念完》",
       "videoUrl": "https://www.bilibili.com/video/BV1rUsR6sE5P/",
       "featured": true,
-      "pinnedOrder": 90
+      "pinnedOrder": 90,
+      "hidden": true
     },
     {
       "id": "ai-xianyu-monitor-quark",
@@ -140,7 +144,8 @@
       "videoTitle": "有人靠盯闲鱼捡漏，一单转手赚了800块？",
       "videoUrl": "https://www.bilibili.com/video/BV1rFCfz8EZT/",
       "featured": true,
-      "pinnedOrder": 100
+      "pinnedOrder": 100,
+      "hidden": true
     },
     {
       "id": "mosquito-attack-prompt",
@@ -156,8 +161,10 @@
       "size": "未标注",
       "format": "提示词 / 创作素材",
       "level": "入门",
-      "description": "蚊子突袭战主题提示词资源，可用于 AI 视频、分镜或画面创作参考，具体内容请查看云盘内文件。",
+      "description": "《蚊子终极突袭战》Kling 4.5 提示词资料，包含约 45 秒、32 个分镜的完整提示词、分镜设计、使用说明与来源信息。素材源自原作者公开分享，适合作为 AI 视频创作和分镜练习参考，使用时需准备首帧参考图。",
       "url": "https://pan.quark.cn/s/32a944e16237",
+      "videoTitle": "蚊子终极突袭战｜原作者原视频",
+      "videoUrl": "https://x.com/nima2qisi2/status/2133049292504154517",
       "featured": true,
       "pinnedOrder": 110
     }

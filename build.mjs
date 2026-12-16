@@ -82,7 +82,7 @@ async function main() {
   const data = {
     lastUpdated: shanghaiDate(),
     categories: config.categories,
-    resources: config.resources
+    resources: config.resources.filter((resource) => !resource.hidden)
   };
   const output = `window.PAN_DATA = ${JSON.stringify(data, null, 2)};\n`;
   const buildId = createHash("sha256").update(output).digest("hex").slice(0, 12);
@@ -92,7 +92,7 @@ async function main() {
   const nextHtml = html.replace(/resources\.js(?:\?v=[^"']*)?/g, `resources.js?v=${buildId}`);
   if (nextHtml !== html) await writeFile(INDEX_PATH, nextHtml, "utf8");
 
-  console.log(`built ${config.resources.length} resources, version ${buildId}`);
+  console.log(`built ${data.resources.length} visible resources, version ${buildId}`);
 }
 
 main().catch((error) => {

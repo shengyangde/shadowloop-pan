@@ -62,6 +62,7 @@
 - `url` 必须是有效的 http/https 链接
 - `featured: true` 会在推荐排序中靠前
 - `videoUrl` 可选，填写对应的 B 站视频链接；`videoTitle` 可选，用于详情弹窗显示标题
+- `hidden: true` 可把资源保留在本地配置中，但不生成到线上网站
 - `updated` 由构建脚本自动生成
 - 相同 URL 只允许录入一次，构建时会拒绝重复链接
 
