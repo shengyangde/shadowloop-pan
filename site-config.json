@@ -57,8 +57,7 @@
       "videoTitle": "电脑挂机一晚，真能做出一支MV？小鲸鱼本地部署minimax制作mv全流程",
       "videoUrl": "https://www.bilibili.com/video/BV1PpyfzBE4r/",
       "featured": true,
-      "pinnedOrder": 60,
-      "hidden": true
+      "pinnedOrder": 60
     },
     {
       "id": "life-is-like-a-boat-mv-assets-quark",
@@ -80,8 +79,7 @@
       "videoTitle": "小鲸鱼第一次做MV！《Life is Like a Boat》",
       "videoUrl": "https://www.bilibili.com/video/BV1cnsb6UEKn/",
       "featured": true,
-      "pinnedOrder": 70,
-      "hidden": true
+      "pinnedOrder": 70
     },
     {
       "id": "office-one-click-deploy",
@@ -100,8 +98,7 @@
       "description": "Office 一键部署工具与安装教程，适合需要快速完成办公软件安装的用户。",
       "url": "https://pan.quark.cn/s/6dc146114eac",
       "featured": true,
-      "pinnedOrder": 80,
-      "hidden": true
+      "pinnedOrder": 80
     },
     {
       "id": "little-whale-personality-prompt",
@@ -122,8 +119,7 @@
       "videoTitle": "《小鲸鱼完整人格提示词公开，她自己一字不删念完》",
       "videoUrl": "https://www.bilibili.com/video/BV1rUsR6sE5P/",
       "featured": true,
-      "pinnedOrder": 90,
-      "hidden": true
+      "pinnedOrder": 90
     },
     {
       "id": "ai-xianyu-monitor-quark",
@@ -144,8 +140,7 @@
       "videoTitle": "有人靠盯闲鱼捡漏，一单转手赚了800块？",
       "videoUrl": "https://www.bilibili.com/video/BV1rFCfz8EZT/",
       "featured": true,
-      "pinnedOrder": 100,
-      "hidden": true
+      "pinnedOrder": 100
     },
     {
       "id": "mosquito-attack-prompt",
